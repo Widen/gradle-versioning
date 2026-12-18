@@ -7,15 +7,3 @@ steps:
       docker#v1.1.1:
         image: quay.io/widen/builder-java8:2025-R1
         always-pull: true
-
-  - wait
-
-  - label: ":gradle: Publish Plugin"
-    branches: "*.*.*"
-    command: ".buildkite/publish.sh"
-    agents:
-      queue: builder
-    plugins:
-      docker#v1.1.1:
-        image: quay.io/widen/builder-java8:2025-R1
-        always-pull: true
